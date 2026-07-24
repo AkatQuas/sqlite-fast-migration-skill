@@ -2,40 +2,40 @@
 
 [![Skill Registry](https://img.shields.io/badge/skill-registry-blue)](https://skills.sh)
 
-> **SQLite 大数据库跨机器高速迁移** — 利用 SQLite 内建 dump + gzip 压缩传输 + 本地重建，替代 rsync 直拷，解决 GB 级数据库传输慢、文件易损坏的问题。
+> **High-speed cross-machine SQLite database migration** — use SQLite's built-in dump + gzip compression + local rebuild instead of rsync. Solves slow transfers and file corruption for GB-sized databases.
 
-## ✨ 功能特性
+## ✨ Features
 
-- 🚀 **极致压缩** — 剥离索引冗余，实测 3.4GB → 240MB，压缩**14 倍**
-- 🔒 **数据一致** — dump 产生静态快照，杜绝传输过程中写损坏
-- 🛠️ **零依赖** — 仅需 `sqlite3` CLI + gzip，无需额外插件或服务
-- 📋 **完整重建** — 本地自动建表 + 插数据 + 建索引，与源库完全一致
-- 🔄 **全量快照备份** — 适合定时任务做远程 SQLite 备份
+- 🚀 **14× compression** — strip index redundancy, measured 3.4 GB → 240 MB
+- 🔒 **Data integrity** — dump produces a static snapshot, immune to write corruption during transfer
+- 🛠️ **Zero dependencies** — only needs `sqlite3` CLI + gzip, no extra plugins or services
+- 📋 **Complete rebuild** — auto-creates tables, inserts data, rebuilds indexes — identical to source
+- 🔄 **Snapshot backup** — perfect for scheduled remote SQLite backup tasks
 
-## 📦 安装方式
+## 📦 Installation
 
-### 方式一：gh skill（推荐）
+### Via `gh skill` (recommended)
 
 ```bash
-gh skill install AkatQuas/sqlite-fast-migration-skill sqlite-fast-migration-skill
+gh skill install AkatQuas/sqlite-fast-migration-skill
 ```
 
-### 方式二：npx skills
+### Via `npx skills`
 
 ```bash
 npx skills add AkatQuas/sqlite-fast-migration-skill
 ```
 
-### 方式三：手动克隆
+### Manual clone
 
 ```bash
 git clone https://github.com/AkatQuas/sqlite-fast-migration-skill.git
 ```
 
-## 🚀 快速使用
+## 🚀 Quick Start
 
 ```bash
-# 远程 dump + 压缩 → 拉取 → 重建
+# Remote dump + compress → pull → rebuild
 ssh user@server "sqlite3 my.db .dump | gzip -c > my.db.txt.gz"
 rsync user@server:my.db.txt.gz .
 gunzip my.db.txt.gz
@@ -43,22 +43,22 @@ cat my.db.txt | sqlite3 my.db
 rm my.db.txt
 ```
 
-完整用法及 3 个实战场景（线上分析库迁移、定时备份、损坏恢复）见 [`examples/demo-usage.md`](./examples/demo-usage.md)。
+Full usage with 3 real-world scenarios (production analytics migration, scheduled backup, corruption recovery) — see [`examples/demo-usage.md`](./sqlite-fast-migration-skill/examples/demo-usage.md).
 
-## 📌 兼容平台
+## 📌 Compatible Platforms
 
 - Cline
 - Cursor Agent
 - Claude Code
 - Windsurf
 - OpenClaw
-- 任何兼容 Agent Skills 规范的平台
+- Any platform supporting the Agent Skills specification
 
 ## 📄 License
 
 [MIT](./LICENSE)
 
-## 📖 参考
+## 📖 References
 
 - [A faster way to copy SQLite databases between computers](https://alexwlchan.net/2025/copying-sqlite-databases/)
 - [SQLite CLI documentation](https://www.sqlite.org/cli.html)
