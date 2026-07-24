@@ -43,7 +43,7 @@ cat my.db.txt | sqlite3 my.db
 rm my.db.txt
 ```
 
-Full usage with 3 real-world scenarios (production analytics migration, scheduled backup, corruption recovery) — see [`examples/demo-usage.md`](./sqlite-fast-migration-skill/examples/demo-usage.md).
+Full usage with 3 real-world scenarios (production analytics migration, scheduled backup, corruption recovery) — see [`examples/demo-usage.md`](./examples/demo-usage.md).
 
 ## 📌 Compatible Platforms
 
